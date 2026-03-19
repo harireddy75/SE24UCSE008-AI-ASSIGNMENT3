@@ -1,0 +1,84 @@
+{
+  "description": "Sample configurations for A* UGV static obstacle navigation",
+  "grid_size_km": 70,
+  "km_per_cell": 1,
+  "movement": "8-directional",
+  "diagonal_cost": 1.4142,
+
+  "obstacle_density_levels": [
+    {
+      "name": "LOW",
+      "value": 0.15,
+      "description": "Sparse obstacles — open terrain with scattered hazards",
+      "expected_detour_ratio": "1.02 to 1.08"
+    },
+    {
+      "name": "MEDIUM",
+      "value": 0.30,
+      "description": "Moderate obstacles — typical battlefield terrain",
+      "expected_detour_ratio": "1.10 to 1.25"
+    },
+    {
+      "name": "HIGH",
+      "value": 0.45,
+      "description": "Dense obstacles — heavily contested or mined terrain",
+      "expected_detour_ratio": "1.30 to 1.80"
+    }
+  ],
+
+  "default_scenarios": [
+    {
+      "id": 1,
+      "start": [0, 0],
+      "goal": [69, 69],
+      "density": "MEDIUM",
+      "seed": 42,
+      "description": "Top-left to bottom-right diagonal traverse"
+    },
+    {
+      "id": 2,
+      "start": [5, 5],
+      "goal": [60, 65],
+      "density": "MEDIUM",
+      "seed": 99,
+      "description": "Near-corner to near-opposite-corner"
+    },
+    {
+      "id": 3,
+      "start": [35, 0],
+      "goal": [35, 69],
+      "density": "HIGH",
+      "seed": 77,
+      "description": "Horizontal traverse across mid-grid in dense obstacles"
+    },
+    {
+      "id": 4,
+      "start": [0, 35],
+      "goal": [69, 35],
+      "density": "LOW",
+      "seed": 11,
+      "description": "Vertical traverse across mid-grid in sparse obstacles"
+    }
+  ],
+
+  "algorithm": {
+    "name": "A*",
+    "reference": "Hart, Nilsson, Raphael (1968)",
+    "evaluation_function": "f(n) = g(n) + h(n)",
+    "g_n": "Actual cost from start to node n",
+    "h_n": "Euclidean distance heuristic to goal",
+    "optimality": "Guaranteed when h is admissible",
+    "completeness": "Yes (finite grid, reachability pre-checked)"
+  },
+
+  "measures_of_effectiveness": [
+    "path_length_km",
+    "straight_line_distance_km",
+    "detour_ratio",
+    "nodes_explored",
+    "percent_free_cells_explored",
+    "max_open_set_size",
+    "runtime_ms",
+    "nodes_in_path"
+  ]
+}

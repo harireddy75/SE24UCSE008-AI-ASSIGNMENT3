@@ -1,0 +1,27 @@
+{
+  "description": "Sample Indian city road distance graph (approximate driving distances in km)",
+  "source": "National Highways Authority of India + OpenStreetMap approximations",
+  "sample_queries": [
+    { "from": "Delhi", "to": "Chennai", "expected_km": 2174 },
+    { "from": "Mumbai", "to": "Kolkata", "expected_km": 1987 },
+    { "from": "Amritsar", "to": "Thiruvananthapuram", "expected_km": 3171 },
+    { "from": "Guwahati", "to": "Goa", "expected_km": 3140 },
+    { "from": "Shimla", "to": "Madurai", "expected_km": 3084 }
+  ],
+  "cities": [
+    "Delhi", "Chandigarh", "Amritsar", "Jalandhar", "Ludhiana", "Shimla",
+    "Dehradun", "Haridwar", "Jaipur", "Ajmer", "Jodhpur", "Bikaner",
+    "Udaipur", "Agra", "Mathura", "Meerut", "Gwalior", "Jhansi",
+    "Lucknow", "Kanpur", "Allahabad", "Varanasi", "Patna", "Gaya",
+    "Ranchi", "Jamshedpur", "Dhanbad", "Kolkata", "Siliguri", "Guwahati",
+    "Bhubaneswar", "Ahmedabad", "Vadodara", "Surat", "Mumbai", "Nashik",
+    "Pune", "Aurangabad", "Kolhapur", "Goa", "Nagpur", "Amravati",
+    "Jabalpur", "Bhopal", "Indore", "Ujjain", "Kota", "Raipur",
+    "Hyderabad", "Solapur", "Warangal", "Visakhapatnam", "Vijayawada",
+    "Bangalore", "Hubli", "Mangalore", "Calicut", "Kochi",
+    "Thiruvananthapuram", "Mysore", "Coimbatore", "Madurai", "Tirunelveli",
+    "Chennai", "Vellore"
+  ],
+  "total_edges": 130,
+  "note": "All distances are bidirectional. Values are approximate highway distances."
+}

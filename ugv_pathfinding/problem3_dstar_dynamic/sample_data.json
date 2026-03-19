@@ -1,0 +1,88 @@
+{
+  "description": "Sample configurations for D* Lite UGV dynamic obstacle navigation",
+  "grid_size_km": 70,
+  "sensor_radius_km": 5,
+  "hidden_obstacle_fraction": 0.60,
+
+  "obstacle_density_levels": [
+    {
+      "name": "LOW",
+      "value": 0.10,
+      "known_fraction": 0.40,
+      "description": "10% total obstacles; 40% visible at start, 60% hidden"
+    },
+    {
+      "name": "MEDIUM",
+      "value": 0.20,
+      "known_fraction": 0.40,
+      "description": "20% total obstacles; typical battlefield with hidden IEDs"
+    },
+    {
+      "name": "HIGH",
+      "value": 0.35,
+      "known_fraction": 0.40,
+      "description": "35% total obstacles; heavily denied area with many unknowns"
+    }
+  ],
+
+  "algorithm": {
+    "name": "D* Lite",
+    "full_name": "Dynamic A* Lite",
+    "authors": "Koenig & Likhachev",
+    "year": 2002,
+    "planning_direction": "Goal to Start",
+    "key_equation": {
+      "g(s)": "Estimated cost from s to goal",
+      "rhs(s)": "One-step lookahead: min over successors of [cost(s,s') + g(s')]",
+      "key(s)": "[min(g,rhs) + h(s_start, s) + km, min(g,rhs)]",
+      "km": "Accumulated heuristic correction as UGV moves"
+    },
+    "local_consistency": "g(s) == rhs(s) means s is settled; only inconsistent nodes are in priority queue",
+    "replan_trigger": "Newly discovered obstacle changes edge cost → affected vertices become inconsistent → ComputeShortestPath() called"
+  },
+
+  "scenarios": [
+    {
+      "id": 1,
+      "start": [0, 0],
+      "goal": [69, 69],
+      "density": "MEDIUM",
+      "seed": 42,
+      "description": "Standard diagonal traverse"
+    },
+    {
+      "id": 2,
+      "start": [10, 10],
+      "goal": [60, 60],
+      "density": "HIGH",
+      "seed": 77,
+      "description": "Dense terrain with high replan rate"
+    },
+    {
+      "id": 3,
+      "start": [0, 35],
+      "goal": [69, 35],
+      "density": "LOW",
+      "seed": 11,
+      "description": "Vertical traverse, sparse terrain"
+    }
+  ],
+
+  "measures_of_effectiveness": [
+    "goal_reached",
+    "total_travel_distance_km",
+    "steps_taken",
+    "number_of_replanning_events",
+    "obstacles_discovered_in_mission",
+    "cells_explored",
+    "total_elapsed_ms",
+    "detour_ratio"
+  ],
+
+  "comparison_vs_astar": {
+    "A* (Problem 2)": "Knows all obstacles; plans once; optimal under full info",
+    "D* Lite (Problem 3)": "Knows partial info; replans incrementally; optimal under current knowledge",
+    "key_advantage_of_dstar": "Replan cost proportional to CHANGED edges, not full graph replan",
+    "key_advantage_of_astar": "Simpler; faster when full info is available"
+  }
+}
